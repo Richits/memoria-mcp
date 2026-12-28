@@ -1,6 +1,7 @@
 # TAREAS
 
 Cada tarea tiene:
+
 - **Objetivo:** qué se consigue y por qué.
 - **DoR (Definition of Ready):** qué tiene que cumplirse para **empezarla**.
 - **DoD (Definition of Done):** qué tiene que cumplirse para darla por **terminada**.
@@ -15,7 +16,8 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
 
 ## F0 · Preparación
 
-### [ ] T01 · Repositorio y estructura 💻🌐
+### [x] T01 · Repositorio y estructura 💻🌐
+
 - **Objetivo:** tener el repositorio en GitHub con esta documentación y la estructura de carpetas del proyecto.
 - **DoR:** cuenta de GitHub con tu clave SSH dada de alta; esta documentación descargada.
 - **DoD:**
@@ -26,7 +28,8 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - Push hecho y diagramas Mermaid visibles en GitHub.
   - Revisado que no hay IPs, nombres de la tailnet ni secretos en ningún fichero.
 
-### [ ] T02 · Servidor preparado para el proyecto 🖥️
+### [x] T02 · Servidor preparado para el proyecto 🖥️
+
 - **Objetivo:** que el servidor pueda descargar el repositorio y tenga espacio y RAM para el proyecto.
 - **DoR:** T01 terminada; acceso SSH al servidor funcionando.
 - **DoD:**
@@ -41,6 +44,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
 ## F1 · Aprender Docker
 
 ### [ ] T03 · Instalar Docker y Compose 🖥️💻
+
 - **Objetivo:** Docker funcionando en el servidor y en el portátil, sin romper el firewall ni el acceso SSH.
 - **DoR:** T02 terminada; doc 09 leído; **una segunda sesión SSH abierta** como vía de rescate.
 - **DoD:**
@@ -52,6 +56,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - Entrada en el diario del servidor (qué se instaló y cómo revertirlo).
 
 ### [ ] T04 · Laboratorio de Docker 🖥️
+
 - **Objetivo:** entender imágenes, contenedores, volúmenes, redes y puertos **antes** de usarlos en el proyecto, y comprobar en persona lo de Docker y el firewall.
 - **DoR:** T03 terminada.
 - **DoD:** fichero `docs/10-laboratorio-docker.md` con lo que hiciste y lo que observaste en cada punto:
@@ -63,6 +68,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   6. Limpieza: `docker ps -a`, `docker volume ls`, `docker system df`, y borrar todo lo del laboratorio.
 
 ### [ ] T05 · Comprobaciones de viabilidad 🖥️
+
 - **Objetivo:** confirmar que las piezas clave funcionan en el servidor antes de programar.
 - **DoR:** T04 terminada.
 - **DoD:** resultados anotados (✅/❌) en `docs/10-laboratorio-docker.md`:
@@ -75,6 +81,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
 ## F2 · Datos
 
 ### [ ] T06 · Compose de desarrollo con la base de datos 💻
+
 - **Objetivo:** la base de datos del proyecto, definida en Compose, funcionando en el portátil.
 - **DoR:** T05 terminada; doc 09 leído.
 - **DoD:**
@@ -85,6 +92,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - Puedes conectarte desde el portátil con `mariadb -h 127.0.0.1 -u ...`.
 
 ### [ ] T07 · Esquema SQL 💻
+
 - **Objetivo:** traducir el doc 02 a SQL.
 - **DoR:** T06 terminada; doc 02 leído.
 - **DoD:**
@@ -95,6 +103,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - Anotado en el README cómo aplicar cambios de esquema cuando ya hay datos (los scripts de init no se repiten).
 
 ### [ ] T08 · Datos de prueba y consultas clave 💻
+
 - **Objetivo:** validar el modelo con datos y escribir a mano las consultas que usará la app.
 - **DoR:** T07 terminada.
 - **DoD:**
@@ -112,6 +121,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
 ## F3 · Núcleo de la aplicación
 
 ### [ ] T09 · Esqueleto de la app Python 💻
+
 - **Objetivo:** proyecto Python que arranca, lee la configuración y conecta con la BD.
 - **DoR:** T07 terminada.
 - **DoD:**
@@ -122,6 +132,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - El `.env` real **no** aparece en `git status`.
 
 ### [ ] T10 · Capa de acceso a datos (repositorio) 💻
+
 - **Objetivo:** todas las consultas SQL en un solo módulo, con funciones claras.
 - **DoR:** T08 y T09 terminadas.
 - **DoD:**
@@ -130,6 +141,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - Tests en `tests/test_repo.py` contra una BD de pruebas (otra base de datos en el mismo contenedor, o un contenedor aparte): insertar y leer una memoria, filtrado por proyecto.
 
 ### [ ] T11 · Generación y verificación de tokens 💻
+
 - **Objetivo:** crear tokens seguros y verificarlos (doc 04).
 - **DoR:** T10 terminada.
 - **DoD:**
@@ -139,6 +151,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - Comprobado en la BD que solo se guarda el hash.
 
 ### [ ] T12 · Autorización por proyecto 💻
+
 - **Objetivo:** un único punto que decide si un token puede leer o escribir en un proyecto.
 - **DoR:** T11 terminada.
 - **DoD:**
@@ -150,6 +163,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
 ## F4 · Vectorización
 
 ### [ ] T13 · Proveedor de embeddings 💻🌐
+
 - **Objetivo:** convertir texto en vectores con Voyage, detrás de una interfaz intercambiable.
 - **DoR:** T09 terminada; cuenta en Voyage AI y API key en el `.env`.
 - **DoD:**
@@ -159,6 +173,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - Script de prueba: vectoriza "el servidor no arranca", "el portátil no se enciende" y "receta de tortilla", y muestra que la similitud coseno de las dos primeras es mayor que la de la primera con la tercera.
 
 ### [ ] T14 · Guardado con vector y búsqueda híbrida 💻
+
 - **Objetivo:** el servicio de memoria completo: guardar con vector y buscar combinando FULLTEXT y vectores con RRF.
 - **DoR:** T10, T12 y T13 terminadas.
 - **DoD:**
@@ -167,6 +182,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - Test: con los datos de prueba vectorizados, una búsqueda con sinónimos encuentra la memoria correcta, y una búsqueda de un identificador exacto también.
 
 ### [ ] T15 · Fallback y backfill 💻
+
 - **Objetivo:** que el sistema funcione aunque Voyage falle.
 - **DoR:** T14 terminada.
 - **DoD:**
@@ -180,6 +196,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
 ## F5 · Servidor MCP
 
 ### [ ] T16 · Servidor MCP mínimo 💻
+
 - **Objetivo:** un servidor MCP que responde, con una herramienta `ping`, probado con MCP Inspector.
 - **DoR:** T09 terminada; doc 03 leído.
 - **DoD:**
@@ -188,6 +205,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - MCP Inspector se conecta a `http://localhost:8000/mcp`, lista las herramientas y ejecuta `ping`.
 
 ### [ ] T17 · Autenticación y registro en el servidor MCP 💻
+
 - **Objetivo:** ninguna petición llega a las herramientas sin un token válido.
 - **DoR:** T11 y T16 terminadas.
 - **DoD:**
@@ -198,6 +216,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - Probado con el Inspector: sin cabecera falla; con el token de `crear_token.py` funciona.
 
 ### [ ] T18 · Herramientas de memoria 💻
+
 - **Objetivo:** exponer por MCP las 8 herramientas del doc 03.
 - **DoR:** T14 y T17 terminadas.
 - **DoD:**
@@ -211,6 +230,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
 ## F6 · Contenedores y despliegue
 
 ### [ ] T19 · Dockerfile de la aplicación 💻
+
 - **Objetivo:** empaquetar la app en una imagen, siguiendo las buenas prácticas del doc 09.
 - **DoR:** T18 terminada.
 - **DoD:**
@@ -222,6 +242,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - Anotado el tamaño de la imagen (`docker images`).
 
 ### [ ] T20 · Despliegue en el servidor 🖥️
+
 - **Objetivo:** el mismo Compose funcionando en el servidor, con datos reales y arranque automático.
 - **DoR:** T19 terminada; T03 terminada en el servidor.
 - **DoD:**
@@ -238,6 +259,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
 ## F7 · Exposición, conexión con Claude y skills
 
 ### [ ] T21 · HTTPS público con Tailscale Funnel 🖥️
+
 - **Objetivo:** que el servidor MCP sea accesible por HTTPS desde internet, y **solo** él.
 - **DoR:** T20 terminada (nunca expongas un servidor sin autenticación).
 - **DoD:**
@@ -247,6 +269,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - URL anotada en tus notas privadas o en el `.env` (**no** en el repositorio).
 
 ### [ ] T22 · Conector en Claude web 🌐
+
 - **Objetivo:** Claude usa tu memoria.
 - **DoR:** T21 terminada; token creado con acceso a un proyecto de prueba (`docker compose exec mcp python -m scripts.crear_token ...`).
 - **DoD:**
@@ -255,6 +278,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - Las llamadas aparecen en `usage_log`.
 
 ### [ ] T23 · Skill `memoria-start` 💻🌐
+
 - **Objetivo:** iniciar una sesión ligada a un proyecto con un solo comando.
 - **DoR:** T22 terminada; doc 06 leído.
 - **DoD:**
@@ -263,6 +287,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - Con un proyecto inexistente, muestra la lista de disponibles.
 
 ### [ ] T24 · Skills `memoria-guardar`, `memoria-buscar` y `memoria-cierre` 💻🌐
+
 - **Objetivo:** completar el conjunto de skills.
 - **DoR:** T23 terminada.
 - **DoD:**
@@ -270,6 +295,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - Cada una probada con al menos un caso de los descritos en el doc 06.
 
 ### [ ] T25 · Prueba de extremo a extremo entre sesiones 🌐
+
 - **Objetivo:** comprobar que la memoria **cruza conversaciones**, que es la razón de ser del proyecto.
 - **DoR:** T24 terminada.
 - **DoD:**
@@ -283,6 +309,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
 ## F8 · Panel de administración
 
 ### [ ] T26 · Esqueleto del panel y login 💻
+
 - **Objetivo:** web en el puerto 8080 con login de admin, en su propio contenedor.
 - **DoR:** T10 terminada; doc 07 leído.
 - **DoD:**
@@ -293,6 +320,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - Cookie de sesión firmada y `HttpOnly`.
 
 ### [ ] T27 · Gestión de tokens 💻
+
 - **Objetivo:** crear, ver, editar permisos y revocar tokens desde el panel.
 - **DoR:** T11 y T26 terminadas.
 - **DoD:**
@@ -302,6 +330,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - Formularios con protección CSRF.
 
 ### [ ] T28 · Gestión de proyectos 💻
+
 - **Objetivo:** crear proyectos y ver su detalle.
 - **DoR:** T26 terminada.
 - **DoD:**
@@ -309,6 +338,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - El slug se valida (minúsculas, números y guiones) y es único.
 
 ### [ ] T29 · Estadísticas y registro de uso 💻
+
 - **Objetivo:** ver cómo se usa el sistema.
 - **DoR:** T26 terminada; hay datos en `usage_log`.
 - **DoD:**
@@ -318,6 +348,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - Las consultas de estadísticas tardan menos de 2 s en el servidor con los datos actuales.
 
 ### [ ] T30 · Explorador de memorias 💻
+
 - **Objetivo:** buscar, revisar, corregir y borrar memorias.
 - **DoR:** T14 y T26 terminadas.
 - **DoD:**
@@ -325,6 +356,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - Borrado con confirmación (único sitio donde se puede borrar).
 
 ### [ ] T31 · Desplegar el panel 🖥️
+
 - **Objetivo:** el panel funcionando en el servidor, accesible solo por túnel SSH.
 - **DoR:** T27–T30 terminadas.
 - **DoD:**
@@ -338,6 +370,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
 ## F9 · Operación
 
 ### [ ] T32 · Copias de seguridad 🖥️💻
+
 - **Objetivo:** no perder la memoria si falla la eMMC o se borra el volumen.
 - **DoR:** T20 terminada.
 - **DoD:**
@@ -347,6 +380,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - **Restauración probada** en el portátil: levantar un `db` vacío, restaurar el backup y comprobar los datos. (Un backup que no se ha probado a restaurar no cuenta.)
 
 ### [ ] T33 · Endurecimiento y mantenimiento 🖥️
+
 - **Objetivo:** reducir riesgos y el desgaste de la eMMC con el sistema en marcha.
 - **DoR:** T31 terminada.
 - **DoD:**
@@ -357,6 +391,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - `docker system df` revisado; espacio de la eMMC bajo control.
 
 ### [ ] T34 · Documentación final 💻
+
 - **Objetivo:** que tu yo futuro (o cualquiera) pueda reinstalarlo desde cero.
 - **DoR:** el resto de tareas terminadas.
 - **DoD:**
