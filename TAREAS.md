@@ -55,7 +55,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
   - Rotación de logs global en `/etc/docker/daemon.json` (por ejemplo, `max-size 10m`, `max-file 3`).
   - Entrada en el diario del servidor (qué se instaló y cómo revertirlo).
 
-### [ ] T04 · Laboratorio de Docker 🖥️
+### [x] T04 · Laboratorio de Docker 🖥️
 
 - **Objetivo:** entender imágenes, contenedores, volúmenes, redes y puertos **antes** de usarlos en el proyecto, y comprobar en persona lo de Docker y el firewall.
 - **DoR:** T03 terminada.
