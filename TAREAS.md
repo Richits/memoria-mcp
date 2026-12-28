@@ -43,7 +43,7 @@ Fases: F0 preparación · F1 aprender Docker · F2 datos · F3 núcleo · F4 vec
 
 ## F1 · Aprender Docker
 
-### [ ] T03 · Instalar Docker y Compose 🖥️💻
+### [x] T03 · Instalar Docker y Compose 🖥️💻
 
 - **Objetivo:** Docker funcionando en el servidor y en el portátil, sin romper el firewall ni el acceso SSH.
 - **DoR:** T02 terminada; doc 09 leído; **una segunda sesión SSH abierta** como vía de rescate.
